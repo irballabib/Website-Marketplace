@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bale Store — Celana Cutbray</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__teks">
+      <p class="brand">Bale Store</p>
+      <h1 class="hero__judul">Pinggang pas, lutut lurus, lalu melebar sampai mata kaki.</h1>
+      <p class="hero__isi">
+        Toko celana cutbray: jeans, scuba, dan kain pilihan dengan potongan
+        lonceng yang membuat langkah terlihat lebih panjang.
+      </p>
+    </div>
+    <svg class="hero__gambar" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+      <path d="M104 14H216L234 84L240 168L280 288H176L170 172L160 118L150 172L144 288H40L80 168L86 84Z" class="hero__kain"/>
+      <path d="M160 24V118" class="hero__jahit"/>
+      <path d="M112 30Q130 62 142 46M208 30Q190 62 178 46" class="hero__jahit"/>
+      <path d="M46 274H138M182 274H274" class="hero__jahit"/>
+    </svg>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="judul-galeri">
+      <h2 id="judul-galeri">Galeri Produk</h2>
+      <p class="hint">
+        Data dimuat dari <code>data/produk.json</code> memakai Fetch API.
+        Buka DevTools Console untuk melihat jejak eksekusi.
+      </p>
+      <div class="toolbar">
+        <button type="button" id="btn-muat">Muat ulang</button>
+        <button type="button" id="btn-kosong">Uji data kosong</button>
+        <button type="button" id="btn-error">Uji error 404</button>
+      </div>
+      <p id="status-galeri" class="status" role="status" aria-live="polite" aria-busy="false">Menunggu data…</p>
+      <p id="nama-terpilih" class="pilihan" aria-live="polite">Klik gambar produk untuk melihat namanya di sini.</p>
+      <div id="grid-produk" class="grid"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="judul-kontak">
+      <h2 id="judul-kontak">Tanya Bale Store</h2>
+      <p class="hint">
+        Modul <code>js/form.js</code> mengimpor <code>formatPesan()</code> dari
+        <code>js/utils.js</code>.
+      </p>
+      <form id="form-kontak" novalidate>
+        <div class="field">
+          <label for="nama">Nama lengkap</label>
+          <input type="text" id="nama" name="nama" autocomplete="name" placeholder="Minimal 3 karakter">
+        </div>
+        <div class="field">
+          <label for="kategori">Kategori pesan</label>
+          <select id="kategori" name="kategori">
+            <option value="">— Pilih kategori —</option>
+            <option value="ukuran">Ukuran</option>
+            <option value="pesanan">Pesanan</option>
+            <option value="kerja sama">Kerja sama</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pesan">Pesan</label>
+          <textarea id="pesan" name="pesan" rows="4" placeholder="Minimal 10 karakter"></textarea>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="setuju" name="setuju">
+          Saya menyetujui data ini digunakan untuk keperluan demonstrasi praktikum.
+        </label>
+        <button type="submit">Kirim pesan</button>
+        <p id="status-form" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="judul-newsletter">
+      <h2 id="judul-newsletter">Buletin</h2>
+      <label class="check">
+        <input type="checkbox" id="langganan">
+        Saya ingin menerima kabar koleksi cutbray terbaru dari Bale Store
+      </label>
+      <p id="status-newsletter" class="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Bale Store, Pemrograman Web I (INF2511), Sub-CPMK06.1.2, Tahun Akademik 2026</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/form.js"></script>
+  <script type="module" src="js/newsletter.js"></script>
+</body>
+</html>
