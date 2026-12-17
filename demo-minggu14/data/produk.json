@@ -1,0 +1,8 @@
+[
+  { "id": 1, "nama": "Cutbray Jeans Indigo", "kategori": "jeans", "harga": 189000, "gambar": "img/indigo.svg" },
+  { "id": 2, "nama": "Cutbray Jeans Hitam", "kategori": "jeans", "harga": 199000, "gambar": "img/hitam.svg" },
+  { "id": 3, "nama": "Cutbray Scuba Hitam", "kategori": "scuba", "harga": 129000, "gambar": "img/scuba.svg" },
+  { "id": 4, "nama": "Cutbray Kain Coklat", "kategori": "kain", "harga": 149000, "gambar": "img/coklat.svg" },
+  { "id": 5, "nama": "Cutbray Jeans Washed", "kategori": "jeans", "harga": 209000, "gambar": "img/washed.svg" },
+  { "id": 6, "nama": "Cutbray Linen Krem", "kategori": "kain", "harga": 165000, "gambar": "img/krem.svg" }
+]

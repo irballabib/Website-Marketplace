@@ -65,6 +65,12 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
                 alt={primary?.alt ?? product.name}
                 className="h-full w-full object-cover"
               />
+            ) : product.slug === 'cutbray-classic' ? (
+              <img
+                src="/products/cutbray-classic.jpg"
+                alt={`Foto ${product.name}`}
+                className="h-full w-full object-contain"
+              />
             ) : (
               <div className="flex h-full items-center justify-center text-5xl font-bold text-muted-foreground/30">
                 {product.name.slice(0, 1)}

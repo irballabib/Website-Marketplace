@@ -1,8 +1,50 @@
 [
-  { "id": 1, "nama": "Cutbray Jeans Indigo", "kategori": "jeans", "harga": 189000, "gambar": "img/indigo.svg" },
-  { "id": 2, "nama": "Cutbray Jeans Hitam", "kategori": "jeans", "harga": 199000, "gambar": "img/hitam.svg" },
-  { "id": 3, "nama": "Cutbray Scuba Hitam", "kategori": "scuba", "harga": 129000, "gambar": "img/scuba.svg" },
-  { "id": 4, "nama": "Cutbray Kain Coklat", "kategori": "kain", "harga": 149000, "gambar": "img/coklat.svg" },
-  { "id": 5, "nama": "Cutbray Jeans Washed", "kategori": "jeans", "harga": 209000, "gambar": "img/washed.svg" },
-  { "id": 6, "nama": "Cutbray Linen Krem", "kategori": "kain", "harga": 165000, "gambar": "img/krem.svg" }
+  {
+    "id": 1,
+    "nama": "Cutbray Classic",
+    "kategori": "Celana Panjang",
+    "warna": "Cokelat",
+    "harga": 199000,
+    "varian": 24
+  },
+  {
+    "id": 2,
+    "nama": "Cutbray Scuba",
+    "kategori": "Celana Panjang",
+    "warna": "Hitam",
+    "harga": 229000,
+    "varian": 18
+  },
+  {
+    "id": 3,
+    "nama": "Cutbray Denim Washed",
+    "kategori": "Celana Panjang",
+    "warna": "Indigo",
+    "harga": 249000,
+    "varian": 20
+  },
+  {
+    "id": 4,
+    "nama": "Cutbray High Waist",
+    "kategori": "Celana Panjang",
+    "warna": "Krem",
+    "harga": 219000,
+    "varian": 16
+  },
+  {
+    "id": 5,
+    "nama": "Cutbray Wide Leg",
+    "kategori": "Celana Panjang",
+    "warna": "Cokelat",
+    "harga": 239000,
+    "varian": 15
+  },
+  {
+    "id": 6,
+    "nama": "Cutbray Straight",
+    "kategori": "Celana Panjang",
+    "warna": "Hitam",
+    "harga": 209000,
+    "varian": 12
+  }
 ]

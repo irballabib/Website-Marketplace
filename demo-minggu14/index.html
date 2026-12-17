@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bale Store — Praktikum Minggu 14</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header py-3">
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div>
+        <p class="brand mb-0">Bale Store</p>
+        <p class="tagline mb-0">Celana cutbray lokal. Dibuat di Indonesia.</p>
+      </div>
+      <a class="btn btn-sm btn-outline-light" href="jquery-legacy.html">Bandingkan jQuery legacy</a>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <section class="panel" aria-labelledby="judul-galeri">
+      <h1 id="judul-galeri" class="h3 mb-2">Koleksi Celana Cutbray</h1>
+      <p class="hint">
+        HTML menyusun struktur, Bootstrap mengatur tata letak, CSS menambah identitas visual,
+        dan JavaScript mengisi data serta perilaku. Buka DevTools → Console untuk jejak eksekusi.
+      </p>
+
+      <div class="d-flex flex-wrap gap-2 my-3">
+        <button type="button" id="btn-muat" class="btn btn-primary">Muat ulang</button>
+        <button type="button" id="btn-kosong" class="btn btn-outline-secondary">Uji data kosong</button>
+        <button type="button" class="btn btn-outline-secondary"
+                data-bs-toggle="collapse" data-bs-target="#petunjuk"
+                aria-expanded="false" aria-controls="petunjuk">Petunjuk integrasi</button>
+      </div>
+
+      <div class="collapse" id="petunjuk">
+        <div class="card card-body mb-3">
+          <p class="mb-0">
+          Perhatikan: tombol di atas memakai utilitas Bootstrap (<code>d-flex</code>,
+          <code>gap-2</code>, <code>flex-wrap</code>) dan komponen Collapse memakai
+          <code>data-bs-toggle</code>. JavaScript tidak menambahkan listener untuk tombol petunjuk.
+        </p>
+        </div>
+      </div>
+
+      <p id="status-galeri" class="status alert alert-info" role="status" aria-live="polite">
+        Menunggu data…
+      </p>
+      <p id="detail-produk" class="detail" role="status" aria-live="polite">
+        Klik tombol “Lihat detail” pada kartu produk.
+      </p>
+
+      <!-- Konten dasar tetap terbaca tanpa JavaScript (progressive enhancement) -->
+      <ul id="daftar-statik" class="list-unstyled small">
+        <li>Cutbray Jeans Indigo — Rp189.000</li>
+        <li>Cutbray Jeans Hitam — Rp199.000</li>
+      </ul>
+
+      <div id="grid-produk" class="row g-3"></div>
+    </section>
+
+    <section class="panel mt-4" aria-labelledby="judul-catatan">
+      <h2 id="judul-catatan" class="h5">Catatan integrasi</h2>
+      <p class="small mb-0">
+        Satu elemen hanya memiliki satu <code>id</code>. Seluruh perilaku dipasang lewat
+        <code>addEventListener</code>, bukan atribut <code>onclick</code> di HTML.
+      </p>
+    </section>
+  </main>
+
+  <footer class="text-center small text-body-secondary py-4">Bale Store, Praktikum Pemrograman Web Minggu 14</footer>
+
+  <template id="tpl-kartu">
+    <div class="col-6 col-md-4 col-lg-3 kolom">
+      <article class="card h-100 shadow-sm produk">
+        <img class="card-img-top foto" alt="" width="320" height="400">
+        <div class="card-body">
+          <h3 class="h6 card-title"></h3>
+          <p class="card-text small mb-1"></p>
+          <span class="badge text-bg-primary kategori"></span>
+          <button type="button" class="btn btn-sm btn-outline-primary tombol-detail mt-2">Lihat detail</button>
+        </div>
+      </article>
+    </div>
+  </template>
+
+  <script type="module" src="js/app.js"></script>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+</body>
+</html>

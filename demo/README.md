@@ -1,76 +1,31 @@
-# Bale Store — Celana Cutbray (Praktikum Minggu 13)
+# Demo Bale Store — Integrasi Bootstrap 5
 
-Toko celana cutbray (celana berpotongan lebar dari lutut ke bawah) yang dibangun
-untuk Praktikum Pemrograman Web I, Sub-CPMK06.1.2: ES6, modul, Fetch, dan empat
-state antarmuka. Semua JavaScript memakai **ES Modules**, sehingga halaman
-**wajib** dijalankan lewat server lokal (bukan `file://`).
-
-## Menjalankan
+Jalankan dari folder `demo/`:
 
 ```bash
-cd demo
-python3 -m http.server 8013
-# buka http://localhost:8013
+python3 -m http.server 8014
+# buka http://localhost:8014
 ```
 
-Alternatif: ekstensi **Live Server** di VS Code.
+## Yang perlu diamati
 
-## Struktur
+1. `index.html` — struktur semantik, `<template>`, dan daftar statik di dalam HTML.
+2. `vendor/bootstrap.min.css` — Bootstrap 5.3.3 lokal (offline).
+3. `vendor/bootstrap.bundle.min.js` — komponen Collapse/Alert yang memerlukan JavaScript.
+4. `js/app.js` — titik masuk modul ES6; tidak ada variabel global.
+5. `js/ui.js` — render kartu dengan `textContent` dan `classList`, bukan `innerHTML`.
+6. `data/produk.json` — sumber data yang sama dipakai dua halaman.
+7. `jquery-legacy.html` — implementasi yang sama dengan gaya jQuery lama.
 
-```
-demo/
-├── index.html
-├── css/style.css
-├── js/
-│   ├── utils.js        formatRupiah(), formatPesan(), el()
-│   ├── api.js          ambilJSON(): fetch + cek respons.ok + tipe JSON
-│   ├── galeri.js       render kartu + empat state + tombol "Coba lagi"
-│   ├── form.js         validasi form kontak
-│   ├── newsletter.js   checkbox buletin
-│   └── app.js          titik masuk
-├── data/
-│   ├── produk.json         6 produk cutbray
-│   └── produk-kosong.json  [] untuk uji state empty
-└── img/                ilustrasi SVG celana cutbray
-```
+## Uji singkat
 
-## Fitur ES6 dan lokasinya
-
-| Fitur | Berkas |
+| Aksi | Yang harus muncul |
 |---|---|
-| `const` / `let` | seluruh modul (`const` default; `let` tidak diperlukan) |
-| Arrow function | `app.js` (listener), `form.js` (`aturan`, `.map`, `.filter`) |
-| Template literal | `galeri.js` (`aturStatus`, pesan sukses/galat), `utils.js` (`formatPesan`) |
-| Destructuring | `galeri.js` → `kartuProduk({ nama, kategori, harga, gambar })`, `utils.js` → `formatPesan({ nama, kategori, pesan })` |
-| Spread | `api.js` → `{ cache: "no-store", ...opsi }`, `galeri.js` → `replaceChildren(...data.map(...))` |
-| Default parameter, `??` | `galeri.js` → `muatGaleri(url = ...)`, `KELAS_STATUS[state] ?? ...` |
+| Muat halaman | 6 kartu celana cutbray, status success, daftar statik tersembunyi |
+| Klik “Lihat detail” | Nama, warna, dan harga produk muncul di `#detail-produk` |
+| Klik “Uji data kosong” | Pesan “Belum ada produk” dan daftar statik tampil kembali |
+| Klik “Petunjuk integrasi” | Panel collapse terbuka tanpa listener JavaScript tambahan |
+| Buka `jquery-legacy.html` | 6 kartu dimuat via `$.getJSON`, Console menampilkan versi jQuery |
 
-## Skenario uji empat state
-
-| State | Cara memicu | Yang harus terlihat |
-|---|---|---|
-| loading | klik **Muat ulang** (untuk memperlambat: DevTools → Network → Slow 3G) | "Memuat produk…" dengan `aria-busy="true"` |
-| empty | klik **Uji data kosong** | "Belum ada produk…" tanpa kartu |
-| success | pemuatan normal | 6 kartu + "6 produk berhasil dimuat." |
-| error | klik **Uji error 404** | pesan merah "HTTP 404 Not Found" + tombol **Coba lagi** (`role="alert"`) |
-
-## Aksesibilitas
-
-- Elemen status memakai `role="status"` + `aria-live="polite"`; saat error berganti menjadi `role="alert"` + `aria-live="assertive"`.
-- `aria-busy` dinyalakan saat memuat dan dimatikan di blok `finally`.
-- Gambar produk dibungkus `<button>` sehingga dapat difokus dan diaktifkan dengan Tab + Enter.
-
-## Bukti praktikum
-
-1. Screenshot keempat state.
-2. Cuplikan Console yang menampilkan `GET .../data/tidak-ada.json 404 (Not Found)`.
-3. Tautan/commit repository proyek.
-
-## Mengganti dengan foto asli
-
-Gambar di `img/` adalah ilustrasi SVG (rasio 4:5). Untuk foto asli: simpan foto
-(JPG/WebP, rasio 4:5, sekitar 640x800 px, di bawah 150 KB) ke `img/`, lalu ubah
-field `gambar` di `data/produk.json`, misalnya `"img/cutbray-indigo.webp"`.
-Tidak ada kode JavaScript yang perlu diubah.
-
-Catatan: nama produk dan harga adalah data contoh; ubah di `data/produk.json`.
+Matikan JavaScript di browser: daftar statik pada `index.html` tetap terbaca —
+itulah progressive enhancement.

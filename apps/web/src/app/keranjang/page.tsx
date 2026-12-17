@@ -64,6 +64,12 @@ export default function CartPage() {
                         alt={item.productName}
                         className="h-full w-full object-cover"
                       />
+                    ) : item.productSlug === 'cutbray-classic' ? (
+                      <img
+                        src="/products/cutbray-classic.jpg"
+                        alt={`Foto ${item.productName}`}
+                        className="h-full w-full object-contain"
+                      />
                     ) : (
                       <div className="flex h-full items-center justify-center font-heading text-2xl text-muted-foreground/40">
                         {item.productName.slice(0, 1)}

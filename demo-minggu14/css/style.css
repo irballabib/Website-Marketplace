@@ -1,0 +1,41 @@
+/* Tema Bale Store (warna sama dengan apps/web) di atas Bootstrap 5. */
+:root {
+  --bale-primary: hsl(25 35% 34%);
+  --bale-primary-dark: hsl(25 35% 27%);
+  --bale-accent: hsl(31 44% 51%);
+  --bale-line: hsl(35 20% 87%);
+  --bs-body-bg: hsl(40 33% 97%);
+  --bs-body-color: hsl(30 12% 14%);
+  --bs-body-font-family: "Open Sans", system-ui, sans-serif;
+  --bs-link-color-rgb: 117, 83, 56;
+}
+.btn { min-height: 44px; }
+.btn-primary {
+  --bs-btn-bg: var(--bale-primary);
+  --bs-btn-border-color: var(--bale-primary);
+  --bs-btn-hover-bg: var(--bale-primary-dark);
+  --bs-btn-hover-border-color: var(--bale-primary-dark);
+  --bs-btn-active-bg: var(--bale-primary-dark);
+  --bs-btn-active-border-color: var(--bale-primary-dark);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--bale-primary);
+  --bs-btn-border-color: var(--bale-primary);
+  --bs-btn-hover-bg: var(--bale-primary);
+  --bs-btn-hover-border-color: var(--bale-primary);
+  --bs-btn-active-bg: var(--bale-primary-dark);
+}
+.site-header { background: #fff; border-bottom: 1px solid var(--bale-line); }
+.brand { color: var(--bale-primary); font-size: 1.5rem; font-weight: 800; }
+.tagline, .hint, .detail { color: hsl(28 10% 39%); font-size: .9rem; }
+.panel { background: #fff; border: 1px solid var(--bale-line); border-radius: .75rem; padding: 1.25rem; }
+.detail[data-state="pilih"] { color: var(--bale-primary); font-weight: 600; }
+.produk { overflow: hidden; border-color: var(--bale-line); }
+.foto { aspect-ratio: 4 / 5; height: auto; object-fit: cover; }
+.kategori { text-transform: capitalize; }
+.produk .kategori { background: var(--bale-primary) !important; }
+.status { font-size: .9rem; margin-bottom: .5rem; }
+.legacy-note { border-left: 4px solid var(--bale-accent); padding-left: .75rem; }
+.legacy.border-primary { border-color: var(--bale-primary) !important; }
+:focus-visible { outline: 3px solid var(--bale-accent); outline-offset: 2px; }
+code { color: var(--bale-primary); }

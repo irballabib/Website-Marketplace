@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bale Store — Perbandingan DOM Modern vs jQuery Legacy</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="legacy-page">
+  <main class="container py-4">
+    <h1 class="h3">DOM Modern vs jQuery Legacy</h1>
+    <p class="legacy-note">
+      Halaman ini sengaja memakai gaya penulisan lama (<code>$</code>, <code>.on()</code>,
+      <code>$.getJSON()</code>) agar perbedaannya dapat dibandingkan langsung dengan
+      <a href="index.html">halaman integrasi modern</a>. jQuery dimuat dari <code>vendor/</code>
+      sehingga praktikum tetap berjalan tanpa internet.
+    </p>
+
+    <div class="d-flex flex-wrap gap-2 my-3">
+      <button type="button" id="btn-muat-legacy" class="btn btn-primary">Muat dengan jQuery</button>
+      <button type="button" id="btn-klasik" class="btn btn-outline-secondary">Tandai kartu (klasik)</button>
+    </div>
+
+    <p id="status-legacy" class="status alert alert-info" role="status" aria-live="polite">Menunggu data…</p>
+    <div id="grid-legacy" class="row g-3"></div>
+
+    <h2 class="h5 mt-4">Terjemahan per operasi</h2>
+    <div class="table-responsive">
+      <table class="table table-sm table-bordered bg-white">
+        <thead class="table-dark">
+          <tr><th>Operasi</th><th>DOM modern</th><th>jQuery legacy</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Memilih elemen</td><td><code>document.querySelector("#id")</code></td><td><code>$("#id")</code></td></tr>
+          <tr><td>Menambah kelas</td><td><code>el.classList.add("aktif")</code></td><td><code>$el.addClass("aktif")</code></td></tr>
+          <tr><td>Memasang event</td><td><code>el.addEventListener("click", fn)</code></td><td><code>$el.on("click", fn)</code></td></tr>
+          <tr><td>Mengambil JSON</td><td><code>await fetch(url)</code></td><td><code>$.getJSON(url, fn)</code></td></tr>
+          <tr><td>Menulis teks</td><td><code>el.textContent = teks</code></td><td><code>$el.text(teks)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="vendor/jquery-3.7.1.min.js"></script>
+  <script src="js/jquery-legacy.js"></script>
+</body>
+</html>
